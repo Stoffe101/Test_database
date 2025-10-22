@@ -1,12 +1,14 @@
-public class Books {
+public class Book {
     private int id;
     private String title;
     private String author;
+    private int publishedYear;
 
-    public Books(int id, String title, String author) {
+    public Book(int id, String title, String author, int publishedYear) {
         this.id = id;
         this.title = title;
         this.author = author;
+        this.publishedYear = publishedYear;
     }
 
     public int getId() {
@@ -19,6 +21,15 @@ public class Books {
 
     public String getAuthor() {
         return author;
+    }
+
+    public int getPublishedYear() {
+        return publishedYear;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s by %s (%d)", title, author == null ? "unknown" : author, publishedYear);
     }
 
 }
